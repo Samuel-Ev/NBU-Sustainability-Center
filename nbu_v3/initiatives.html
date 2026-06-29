@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initiatives — NBU Centre for Sustainability, Research & Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.init-hero{background:linear-gradient(135deg,rgba(100,0,0,0.82) 0%,rgba(200,0,0,0.72) 55%,rgba(255,0,0,0.78) 100%), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1600&q=80') center/cover no-repeat}
+
+/* ── INITIATIVE BLOCKS ── */
+.init-block{padding:80px 40px;background:#fff}
+.init-block:nth-child(even){background:var(--surface)}
+.init-block-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1.55fr;gap:56px;align-items:start}
+.init-block:nth-child(even) .init-block-inner{direction:rtl}
+.init-block:nth-child(even) .init-block-inner>*{direction:ltr}
+.init-label{display:inline-flex;align-items:center;gap:7px;background:rgba(255,0,0,0.07);color:var(--red);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:16px}
+.init-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.5vw,40px);font-weight:700;color:var(--ink);line-height:1.15;margin-bottom:22px}
+.init-title em{font-style:italic;color:var(--red)}
+.init-meta{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.init-meta-item{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:rgba(255,0,0,0.04);border:1px solid rgba(255,0,0,0.1);border-radius:8px;font-size:13px;color:var(--text);line-height:1.5}
+.init-block:nth-child(even) .init-meta-item{background:var(--surface2)}
+.init-meta-item svg{color:var(--red);flex-shrink:0;margin-top:2px}
+.init-meta-label{font-weight:700;color:var(--ink);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.init-img-placeholder{width:100%;aspect-ratio:4/3;border-radius:12px;background:var(--ash);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-bottom:28px;border:2px dashed var(--ash-border)}
+.init-img-placeholder svg{color:rgba(0,0,0,0.18)}
+.init-img-placeholder span{font-size:12px;color:var(--faint);font-style:italic}
+.init-img-real{width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;margin-bottom:28px;box-shadow:var(--shadow-md)}
+.init-img-real img{width:100%;height:100%;object-fit:cover;display:block}
+.init-body{font-size:15px;color:var(--muted);line-height:1.88}
+.init-body p+p{margin-top:16px}
+.init-pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+.init-pillar{background:rgba(255,0,0,0.05);border-radius:8px;padding:14px;border-left:3px solid var(--red)}
+.init-pillar-name{font-size:12.5px;font-weight:700;color:var(--red);margin-bottom:4px}
+.init-pillar-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.sdg-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.sdg-tag{padding:4px 12px;border-radius:16px;font-size:11px;font-weight:700;background:rgba(255,0,0,0.07);color:var(--red);border:1px solid rgba(255,0,0,0.15)}
+
+@media(max-width:900px){.init-block-inner{grid-template-columns:1fr;direction:ltr !important}.init-block:nth-child(even) .init-block-inner>*{direction:ltr}}
+@media(max-width:600px){.init-block{padding-left:20px;padding-right:20px}.init-pillars{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero init-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><svg data-lucide="chevron-right" width="14" height="14"></svg><span>Initiatives</span></div>
+    <h1 class="page-hero-title">Our <em>Initiatives</em></h1>
+    <p class="page-hero-sub">Strategic programmes driving youth development, green-economy readiness and sustainable futures across Nigeria.</p>
+  </div>
+</div>
+
+<!-- INITIATIVE 1: Summer Camp -->
+<section class="init-block" id="summer-camp">
+  <div class="init-block-inner">
+
+    <div class="init-sidebar">
+      <div class="init-label"><svg data-lucide="tent" width="13" height="13"></svg>Youth Programme</div>
+      <h2 class="init-title">The NBU Pre-University <em>Summer Camp</em></h2>
+
+      <div class="init-meta">
+        <div class="init-meta-item">
+          <svg data-lucide="clock" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Duration</div>5-Day Intensive Residential Programme</div>
+        </div>
+        <div class="init-meta-item">
+          <svg data-lucide="users" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Target Participants</div>Teenagers aged 13 to 18</div>
+        </div>
+        <div class="init-meta-item">
+          <svg data-lucide="map-pin" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Host</div>Nigerian British University</div>
+        </div>
+        <div class="init-meta-item">
+          <svg data-lucide="target" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Goal</div>Bridge the readiness gap between secondary school and higher education</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="init-content">
+      <div class="init-img-real">
+        <img src="images/summer-camp-photo.jpeg" alt="NBU Pre-University Summer Camp students on campus">
+      </div>
+
+      <div class="init-body">
+        <p>The NBU Pre-University Summer Camp is an intensive, 5-day residential bridge program hosted by Nigerian British University for teenagers aged 13 to 18, strategically engineered to close the readiness gap between secondary school and higher education by transforming young learners into self-governing, high-impact scholars.</p>
+        <p>Through a carefully curated curriculum across four core pillars, participants engage in hands-on training in AI literacy, coding, data analytics, and public speaking, alongside vital life competencies like financial discipline and proactive time management.</p>
+        <p>By cultivating socially conscious campus innovators who are well-versed in the UN Sustainable Development Goals, green literacy, and personal budgeting, this elite talent incubator balances rigorous academic preparation with daily mandatory physical fitness and mindfulness routines.</p>
+        <p>Ultimately, the camp functions as a critical development funnel that equips the next generation with the technical edge, emotional intelligence, and sustainable futures mindset necessary to conquer first-year culture shock and thrive in both global universities and the modern corporate landscape.</p>
+      </div>
+
+      <div class="init-pillars">
+        <div class="init-pillar">
+          <div class="init-pillar-name">Frontier Technology</div>
+          <div class="init-pillar-desc">AI literacy, coding, and data analytics</div>
+        </div>
+        <div class="init-pillar">
+          <div class="init-pillar-name">Professional Leadership</div>
+          <div class="init-pillar-desc">Public speaking and leadership development</div>
+        </div>
+        <div class="init-pillar">
+          <div class="init-pillar-name">Global Citizenship</div>
+          <div class="init-pillar-desc">UN SDGs, green literacy, and sustainability</div>
+        </div>
+        <div class="init-pillar">
+          <div class="init-pillar-name">Holistic Personal Growth</div>
+          <div class="init-pillar-desc">Financial discipline, fitness, and mindfulness</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INITIATIVE 2: YSLI -->
+<section class="init-block" id="ysli">
+  <div class="init-block-inner">
+
+    <div class="init-sidebar">
+      <div class="init-label"><svg data-lucide="sprout" width="13" height="13"></svg>Leadership Programme</div>
+      <h2 class="init-title">Young Sustainability Leaders Initiative <em>(YSLI)</em></h2>
+
+      <div class="init-meta">
+        <div class="init-meta-item">
+          <svg data-lucide="clock" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Duration</div>24-Month Pilot Programme</div>
+        </div>
+        <div class="init-meta-item">
+          <svg data-lucide="users" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Target Reach</div>Over 3,000 secondary school students</div>
+        </div>
+        <div class="init-meta-item">
+          <svg data-lucide="map-pin" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Coverage</div>Rivers and Abia States</div>
+        </div>
+        <div class="init-meta-item">
+          <svg data-lucide="layout-grid" width="16" height="16"></svg>
+          <div><div class="init-meta-label">Hubs</div>50 student-led NBU Innovation Hubs</div>
+        </div>
+      </div>
+
+      <div class="sdg-tags" style="margin-top:24px;">
+        <span class="sdg-tag">SDG 4 — Quality Education</span>
+        <span class="sdg-tag">SDG 8 — Decent Work</span>
+        <span class="sdg-tag">SDG 11 — Sustainable Cities</span>
+        <span class="sdg-tag">SDG 13 — Climate Action</span>
+      </div>
+    </div>
+
+    <div class="init-content">
+      <div class="init-img-real">
+        <img src="images/ysli-photo.jpeg" alt="Young Sustainability Leaders Initiative students at an eco-farm">
+      </div>
+
+      <div class="init-body">
+        <p>The Young Sustainability Leaders Initiative (YSLI) is a 24-month pilot program by the NBU Centre for Sustainability Research and Innovation, designed to train over 3,000 secondary school students across Rivers and Abia States as certified green-economy assets.</p>
+        <p>By establishing 50 student-led NBU Innovation Hubs and focusing on rigorous technical competencies like climate science, circular economy models, and resource efficiency, the initiative effectively bridges the gap between theoretical education and actionable environmental responsiveness.</p>
+        <p>Operating through strategic public-private partnerships, YSLI provides corporate sponsors with audited ESG impact data closely aligned with UN SDGs 4, 8, 11, and 13.</p>
+        <p>The program ultimately aims to build a pipeline of carbon-conscious young leaders, equipping Nigerian youth with the foundational capabilities required to drive sustainable futures and lead in a global Net-Zero economy.</p>
+      </div>
+
+      <div class="init-pillars">
+        <div class="init-pillar">
+          <div class="init-pillar-name">Climate Science</div>
+          <div class="init-pillar-desc">Understanding climate systems and environmental impact</div>
+        </div>
+        <div class="init-pillar">
+          <div class="init-pillar-name">Circular Economy</div>
+          <div class="init-pillar-desc">Resource efficiency and regenerative economic models</div>
+        </div>
+        <div class="init-pillar">
+          <div class="init-pillar-name">ESG Impact</div>
+          <div class="init-pillar-desc">Audited ESG data aligned with corporate sponsors</div>
+        </div>
+        <div class="init-pillar">
+          <div class="init-pillar-name">Net-Zero Leadership</div>
+          <div class="init-pillar-desc">Preparing youth for a global green economy</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:80px 40px; background:#F0EFEC; text-align:center; border-top:3px solid var(--red);">
+  <div style="max-width:700px; margin:0 auto;">
+    <div class="eyebrow" style="justify-content:center;"><span>Get Involved</span></div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(28px,4vw,44px); font-weight:700; color:var(--ink); line-height:1.15; margin:16px 0;">Partner With Our <em style="color:var(--red);">Initiatives</em></h2>
+    <p style="font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:32px;">We welcome enquiries regarding collaborations and partnerships. Please reach out to our Acting Director of the Centre, Dr. Marshall Ekpete.</p>
+    <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+      <a href="contact.html" class="btn-primary"><svg data-lucide="mail" width="15" height="15"></svg>Contact Us</a>
+      <a href="contact.html#partner" class="btn-outline"><svg data-lucide="handshake" width="15" height="15"></svg>Partnership Enquiry</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>
+initShared('initiatives');
+document.addEventListener('DOMContentLoaded',function(){
+  var n=document.getElementById('navbar');
+  if(n) n.classList.add('scrolled');
+});
+</script>
+</body>
+</html>

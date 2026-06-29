@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home — NBU Centre for Sustainability, Research & Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ══ HERO — full-bleed background image ══ */
+.hero { position:relative; height:640px; overflow:hidden; }
+.slides-wrapper { display:flex; height:100%; transition:transform .85s cubic-bezier(.77,0,.175,1); }
+.slide { min-width:100%; height:100%; position:relative; overflow:hidden; }
+.slide-bg { position:absolute; inset:0; background-size:cover; background-position:center; transition:transform 8s ease; transform:scale(1.04); }
+.slide.active .slide-bg { transform:scale(1); }
+.slide-overlay { position:absolute; inset:0; background:linear-gradient(115deg, rgba(8,8,8,0.75) 0%, rgba(20,0,0,0.48) 55%, rgba(0,0,0,0.15) 100%); }
+.slide-content { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; padding:0 10% 0 8%; max-width:760px; }
+.slide-eyebrow { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,0.7); margin-bottom:20px; }
+.slide-eyebrow::before { content:''; width:28px; height:2px; background:#fff; flex-shrink:0; }
+.slide-title { font-family:'Cormorant Garamond',serif; font-size:clamp(40px,5.5vw,70px); font-weight:700; color:#fff; line-height:1.05; margin-bottom:20px; }
+.slide-title em { font-style:italic; color:#FFB3B3; }
+.slide-sub { font-size:15.5px; font-weight:300; color:rgba(255,255,255,0.78); line-height:1.78; max-width:500px; margin-bottom:36px; }
+.slide-btns { display:flex; gap:12px; flex-wrap:wrap; }
+.hero-badges { position:absolute; top:36px; right:40px; display:flex; flex-direction:column; gap:10px; z-index:2; }
+.hero-badge { background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.25); backdrop-filter:blur(10px); border-radius:8px; padding:10px 16px; display:flex; align-items:center; gap:10px; }
+.hero-badge svg { color:#fff; flex-shrink:0; }
+.badge-label { font-size:12px; font-weight:600; color:rgba(255,255,255,0.95); }
+.badge-sub { font-size:10.5px; color:rgba(255,255,255,0.5); margin-top:1px; }
+.slider-nav { position:absolute; bottom:34px; left:8%; display:flex; align-items:center; gap:12px; z-index:3; }
+.slider-dot { height:3px; border-radius:2px; background:rgba(255,255,255,0.3); cursor:pointer; transition:width .4s, background .3s; width:20px; }
+.slider-dot.active { width:44px; background:#fff; }
+.slider-arrows { position:absolute; bottom:26px; right:40px; display:flex; gap:8px; z-index:3; }
+.slider-arrow { width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(255,255,255,0.4); background:rgba(255,255,255,0.08); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .2s, border-color .2s; }
+.slider-arrow:hover { background:var(--red); border-color:var(--red); }
+.slider-arrow svg { color:#fff; }
+
+/* ══ ABOUT — pure white ══ */
+.about-section { padding:88px 40px; background:#fff; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.about-video-wrap { border-radius:12px; overflow:hidden; box-shadow:var(--shadow-lg); }
+.about-video-thumb { width:100%; aspect-ratio:16/10; background:linear-gradient(135deg,var(--green) 0%,#1b5e20 100%); display:flex; align-items:center; justify-content:center; position:relative; cursor:pointer; }
+.video-play { width:68px; height:68px; background:rgba(255,255,255,0.15); border:2px solid rgba(255,255,255,0.65); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:transform .25s, background .2s; }
+.video-play:hover { transform:scale(1.1); background:rgba(255,255,255,0.28); }
+.video-play svg { color:#fff; margin-left:4px; }
+.video-label { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(to top,rgba(0,0,0,.65),transparent); padding:18px 18px 12px; color:rgba(255,255,255,.9); font-size:13px; font-weight:500; }
+.about-reports { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+.report-btn { display:flex; align-items:center; gap:7px; padding:8px 14px; border:1.5px solid var(--border-m); border-radius:20px; font-size:12.5px; font-weight:600; color:var(--muted); transition:border-color .2s, color .2s; }
+.report-btn:hover { border-color:var(--red); color:var(--red); }
+.about-body p { font-size:15px; line-height:1.85; color:var(--muted); margin-bottom:16px; }
+.about-body p strong { color:var(--text); font-weight:600; }
+.about-pillars { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+.pillar { background:var(--surface); border-radius:8px; padding:16px 14px; border-left:3px solid var(--red); transition:box-shadow .2s; }
+.pillar:hover { box-shadow:var(--shadow-sm); }
+.pillar-icon { width:32px; height:32px; background:rgba(255,0,0,0.08); border-radius:6px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; }
+.pillar-icon svg { color:var(--red); }
+.pillar-name { font-size:13.5px; font-weight:700; color:var(--ink); margin-bottom:3px; }
+.pillar-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+
+/* ══ WHAT WE DO STRIP — light surface ══ */
+.drive-section { background:var(--surface); padding:72px 40px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.drive-inner { max-width:1160px; margin:0 auto; }
+.drive-title { font-family:'Cormorant Garamond',serif; font-size:clamp(30px,4vw,48px); font-weight:700; color:var(--ink); line-height:1.1; margin-bottom:28px; }
+.drive-title em { font-style:italic; color:var(--red); }
+.drive-cols { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:44px; }
+.drive-text { font-size:15px; color:var(--muted); line-height:1.8; }
+.drive-icons { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.drive-icon-card { background:#fff; border-radius:10px; padding:26px 18px; text-align:center; border:1px solid var(--border); transition:box-shadow .2s, transform .2s, border-color .2s; cursor:default; }
+.drive-icon-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); border-color:var(--red); }
+.drive-icon-wrap { width:56px; height:56px; border-radius:50%; border:2px solid rgba(255,0,0,0.12); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; transition:border-color .2s, background .2s; }
+.drive-icon-card:hover .drive-icon-wrap { border-color:var(--red); background:rgba(255,0,0,0.06); }
+.drive-icon-wrap svg { color:var(--red); }
+.drive-icon-name { font-size:13px; font-weight:600; color:var(--ink); line-height:1.35; }
+
+/* ══ FOCUS AREAS — light ash ══ */
+.focus-section { position:relative; overflow:hidden; }
+.focus-bg { width:100%; height:380px; background:var(--ash); display:flex; align-items:center; justify-content:center; }
+.focus-bg-text { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,5vw,62px); font-weight:700; color:var(--ink); text-align:center; }
+.focus-bg-text em { font-style:italic; color:var(--red); }
+.focus-tabs-wrap { max-width:1160px; margin:0 auto; padding:0 40px; }
+.focus-tabs { display:grid; grid-template-columns:repeat(5,1fr); border-top:3px solid var(--red); }
+.focus-tab { background:var(--surface); color:var(--muted); padding:18px 14px; text-align:center; font-size:13px; font-weight:500; cursor:pointer; border-right:1px solid var(--ash-border); transition:background .2s, color .2s; line-height:1.35; }
+.focus-tab:last-child { border-right:none; }
+.focus-tab:hover { background:var(--surface2); color:var(--ink); }
+.focus-tab.active { background:var(--red); color:#fff; font-weight:600; }
+.focus-content-wrap { background:#fff; padding:52px 40px; max-width:1160px; margin:0 auto; }
+.focus-panel { display:none; }
+.focus-panel.active { display:grid; grid-template-columns:1fr 1fr; gap:52px; align-items:center; }
+.focus-panel-title { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:700; color:var(--ink); margin-bottom:14px; line-height:1.15; }
+.focus-panel-text { font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:22px; }
+.focus-panel-img { border-radius:10px; overflow:hidden; aspect-ratio:4/3; background:var(--surface); display:flex; align-items:center; justify-content:center; border:1px solid var(--border); }
+.focus-panel-img svg { color:rgba(255,0,0,0.15); width:80px; height:80px; }
+
+/* ══ WHAT WE DO TEASER — white ══ */
+.prog-section { padding:88px 40px; background:#fff; }
+.prog-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:44px; }
+.view-all-link { display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600; color:var(--red); white-space:nowrap; }
+
+/* ══ INITIATIVES — surface ══ */
+.init-section { padding:88px 40px; background:#fff; border-top:1px solid var(--border); }
+.init-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:44px; }
+.init-card { background:#fff; border-radius:10px; padding:26px 22px; display:flex; gap:18px; align-items:flex-start; border:1px solid var(--border); border-top:3px solid var(--red); transition:box-shadow .2s, transform .2s; }
+.init-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
+.init-icon { width:48px; height:48px; background:rgba(255,0,0,0.07); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.init-icon svg { color:var(--red); }
+.init-title { font-size:15px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.init-desc { font-size:13px; color:var(--muted); line-height:1.65; }
+.news-teaser-card { background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; display:block; transition:box-shadow .25s, transform .25s; }
+.news-teaser-card:hover { box-shadow:var(--shadow-md); transform:translateY(-4px); }
+.news-teaser-card img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+.news-teaser-img-fallback { display: none; }
+.news-teaser-body { padding:16px 16px 18px; }
+.news-teaser-tag { display:inline-block; font-size:10.5px; font-weight:700; color:var(--red); text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+.news-teaser-title { font-size:14px; font-weight:700; color:var(--ink); line-height:1.4; }
+
+/* ══ NEWS COMING SOON — white ══ */
+.news-section { padding:88px 40px; background:#fff; border-top:1px solid var(--border); }
+.news-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:44px; }
+
+/* ══ SDG — light ash ══ */
+.sdg-section { background:var(--ash); padding:80px 40px; border-top:1px solid var(--ash-border); border-bottom:1px solid var(--ash-border); }
+.sdg-inner { max-width:1160px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.sdg-text .eyebrow::before { background:var(--red); }
+.sdg-text .eyebrow span { color:var(--red); }
+.sdg-text .section-title { color:var(--ink); }
+.sdg-text .section-title em { color:var(--red); }
+.sdg-text p { font-size:15px; color:var(--muted); line-height:1.8; margin-top:16px; margin-bottom:26px; }
+.sdg-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:7px; }
+.sdg-bubble { aspect-ratio:1; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:#fff; cursor:default; opacity:.85; transition:transform .2s, opacity .2s; }
+.sdg-bubble:hover { transform:scale(1.12); opacity:1; }
+
+/* ══ AFFILIATION — surface ══ */
+.partners-section { background:#fff; padding:52px 0 44px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); overflow:hidden; }
+.partners-inner { max-width:1160px; margin:0 auto; text-align:center; padding:0 40px; }
+.partners-label { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); margin-bottom:36px; }
+.marquee-wrap { position:relative; width:100%; overflow:hidden; padding:6px 0; }
+.marquee-fade-left,.marquee-fade-right { position:absolute; top:0; width:120px; height:100%; z-index:2; pointer-events:none; }
+.marquee-fade-left { left:0; background:linear-gradient(to right,#fff 0%,transparent 100%); }
+.marquee-fade-right { right:0; background:linear-gradient(to left,#fff 0%,transparent 100%); }
+.marquee-track { display:flex; width:max-content; animation:marquee-scroll 28s linear infinite; }
+.marquee-track:hover { animation-play-state:paused; }
+@keyframes marquee-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-set { display:flex; align-items:center; }
+.partner-logo-item { display:flex; align-items:center; justify-content:center; height:72px; padding:0 32px; border-right:1px solid var(--border); text-decoration:none; flex-shrink:0; transition:background .2s; }
+.partner-logo-item:first-child { border-left:1px solid var(--border); }
+.partner-logo-item:hover { background:#fff; }
+.partner-logo-text { display:flex; flex-direction:column; align-items:center; gap:3px; white-space:nowrap; }
+.partner-logo-accent { font-size:17px; font-weight:800; letter-spacing:.04em; color:var(--muted); transition:color .2s; line-height:1; }
+.partner-logo-text span:last-child { font-size:9px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+.partner-logo-item:hover .partner-logo-accent { color:var(--red); }
+
+/* ══ DIRECTOR — dark ══ */
+.director-strip { background:#f5f5f5; padding:40px 40px; text-align:center; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.director-strip p { font-size:15px; color:var(--muted); margin-bottom:8px; }
+.director-strip .name { font-size:24px; font-family:'Cormorant Garamond',serif; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.director-strip a { color:var(--red); font-size:17px; font-weight:600; display:inline-flex; align-items:center; gap:8px; transition:opacity .2s; }
+.director-strip a:hover { opacity:.8; }
+
+/* ══ CTA — light ash with red accent line ══ */
+.cta-section { background:var(--ash); padding:88px 40px; position:relative; overflow:hidden; border-top:3px solid var(--red); }
+.cta-section::after { content:''; position:absolute; top:-120px; right:-120px; width:400px; height:400px; background:radial-gradient(circle,rgba(224,0,0,0.06) 0%,transparent 65%); border-radius:50%; }
+.cta-inner { max-width:680px; margin:0 auto; text-align:center; position:relative; z-index:1; }
+.cta-title { font-family:'Cormorant Garamond',serif; font-size:clamp(36px,5vw,58px); font-weight:700; color:var(--ink); line-height:1.1; margin-bottom:14px; }
+.cta-title em { font-style:italic; color:var(--red); }
+.cta-sub { font-size:16px; color:var(--muted); line-height:1.75; margin-bottom:38px; font-weight:300; }
+.cta-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1000px){ .sdg-inner { grid-template-columns:1fr; } .focus-tabs { grid-template-columns:repeat(3,1fr); } .focus-panel.active { grid-template-columns:1fr; } }
+@media(max-width:900px){ .about-grid,.drive-cols,.prog-grid,.init-grid { grid-template-columns:1fr; } .drive-icons { grid-template-columns:1fr 1fr; } }
+@media(max-width:768px){ .hero { height:540px; } .hero-badges { display:none; } .about-section,.drive-section,.prog-section,.init-section,.news-section,.sdg-section,.partners-section,.director-strip,.cta-section { padding-left:20px; padding-right:20px; } .focus-tabs-wrap,.focus-content-wrap { padding-left:20px; padding-right:20px; } .focus-tabs { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- HERO -->
+<div class="hero" id="hero-section">
+  <div class="slides-wrapper" id="slidesWrapper">
+    <div class="slide active">
+      <div class="slide-bg" style="background-image:url('images/hero-1.jpg');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">NBU Centre for Sustainability, Research &amp; Innovation</div>
+        <h1 class="slide-title">Advancing the Frontiers<br>of <em>Sustainable</em> Futures</h1>
+        <p class="slide-sub">A dynamic nexus where academic rigour meets transformative action — integrating research, innovation and education to drive sustainable change across Nigeria and the globe.</p>
+        <div class="slide-btns">
+          <a href="programmes.html" class="btn-primary"><svg data-lucide="book-open" width="15" height="15"></svg>Explore What We Do</a>
+          <a href="about.html" class="btn-ghost-white"><svg data-lucide="info" width="15" height="15"></svg>Our Mission</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('images/ChatGPT\ Image\ Jun\ 29\,\ 2026\,\ 12_41_36\ AM.png');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">PRME Signatory &middot; UN SDG Aligned</div>
+        <h1 class="slide-title">Driving <em>Transformative</em><br>Change Across Africa</h1>
+        <p class="slide-sub">Conducting interdisciplinary research on development, climate change, circular economy and sustainability issues — translating knowledge into measurable human impact for Nigeria and beyond.</p>
+        <div class="slide-btns">
+          <a href="research.html" class="btn-primary"><svg data-lucide="microscope" width="15" height="15"></svg>Our Research</a>
+          <a href="#sdg" class="btn-ghost-white"><svg data-lucide="globe" width="15" height="15"></svg>SDG Alignment</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-bg" style="background-image:url('images/2.png');"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-eyebrow">NBU Business School &middot; Newly Launched</div>
+        <h1 class="slide-title">Building <em>Responsible</em><br>Leaders of Tomorrow</h1>
+        <p class="slide-sub">The newly launched NBU Business School offers world-class management education rooted in Nigerian context, British standards, and a deep commitment to responsible leadership.</p>
+        <div class="slide-btns">
+          <a href="programmes.html" class="btn-primary"><svg data-lucide="graduation-cap" width="15" height="15"></svg>Apply Now</a>
+          <a href="about.html" class="btn-ghost-white"><svg data-lucide="arrow-right" width="15" height="15"></svg>Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-badges">
+    <div class="hero-badge"><svg data-lucide="leaf" width="18" height="18"></svg><div><div class="badge-label">PRME Signatory</div><div class="badge-sub">UN Global Compact</div></div></div>
+    <div class="hero-badge"><svg data-lucide="globe-2" width="18" height="18"></svg><div><div class="badge-label">UN SDG Aligned</div><div class="badge-sub">All 17 Goals</div></div></div>
+    <div class="hero-badge"><svg data-lucide="shield-check" width="18" height="18"></svg><div><div class="badge-label">NUC Approved</div><div class="badge-sub">Since April 2022</div></div></div>
+  </div>
+
+  <div class="slider-nav" id="sliderNav">
+    <div class="slider-dot active" onclick="goToSlide(0)"></div>
+    <div class="slider-dot" onclick="goToSlide(1)"></div>
+    <div class="slider-dot" onclick="goToSlide(2)"></div>
+  </div>
+  <div class="slider-arrows">
+    <div class="slider-arrow" onclick="prevSlide()"><svg data-lucide="chevron-left" width="18" height="18"></svg></div>
+    <div class="slider-arrow" onclick="nextSlide()"><svg data-lucide="chevron-right" width="18" height="18"></svg></div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-icon-wrap"><svg data-lucide="globe-2" width="22" height="22"></svg></div><div><div class="stat-num">PRME</div><div class="stat-lbl">UN Global Compact Signatory</div></div></div>
+    <div class="stat-item"><div class="stat-icon-wrap"><svg data-lucide="leaf" width="22" height="22"></svg></div><div><div class="stat-num">17</div><div class="stat-lbl">UN Sustainable Development Goals Aligned</div></div></div>
+    <div class="stat-item"><div class="stat-icon-wrap"><svg data-lucide="microscope" width="22" height="22"></svg></div><div><div class="stat-num">4</div><div class="stat-lbl">Core Research &amp; Innovation Programmes</div></div></div>
+    <div class="stat-item"><div class="stat-icon-wrap"><svg data-lucide="map-pin" width="22" height="22"></svg></div><div><div class="stat-num">2</div><div class="stat-lbl">Youth Initiatives Across Rivers &amp; Abia States</div></div></div>
+  </div>
+</div>
+
+<!-- ABOUT — white -->
+<section class="about-section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-video-wrap">
+          <div style="width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;position:relative;">
+            <img src="images/summer-camp-photo.jpeg" alt="NBU Centre for Sustainability — students on campus" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.6),transparent);padding:20px 20px 14px;color:rgba(255,255,255,0.92);font-size:13.5px;font-weight:500;">NBU Centre for Sustainability, Research &amp; Innovation</div>
+          </div>
+        </div>
+        <div class="about-reports" style="margin-top:16px;">
+          <span style="font-size:13px;color:var(--faint);font-style:italic;">Annual reports coming soon — check back later.</span>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow"><span>About the Centre</span></div>
+        <h2 class="section-title" style="margin-bottom:22px;">Where Academic Rigour Meets <em>Transformative</em> Action</h2>
+        <div class="about-body">
+          <p>The Centre for Sustainability, Research and Innovation at the Nigerian British University stands as a dynamic nexus where academic rigour meets transformative action. By integrating high-level research with cutting-edge innovation, the Centre is dedicated to <strong>architecting more resilient and sustainable futures</strong>.</p>
+          <p>As a <a href="https://www.unprme.org" target="_blank">PRME signatory under the UN Global Compact</a>, the Centre conducts interdisciplinary research and develops innovative, real-world solutions that address global sustainability challenges in Nigeria and across the globe.</p>
+        </div>
+        <div class="about-pillars">
+          <div class="pillar"><div class="pillar-icon"><svg data-lucide="microscope" width="18" height="18"></svg></div><div class="pillar-name">Research Excellence</div><div class="pillar-desc">Interdisciplinary research on development, climate and circular economy</div></div>
+          <div class="pillar"><div class="pillar-icon"><svg data-lucide="lightbulb" width="18" height="18"></svg></div><div class="pillar-name">Innovation</div><div class="pillar-desc">Real-world solutions addressing global sustainability challenges</div></div>
+          <div class="pillar"><div class="pillar-icon"><svg data-lucide="message-square" width="18" height="18"></svg></div><div class="pillar-name">Dialogue</div><div class="pillar-desc">High-impact conferences and collaborative workshops</div></div>
+          <div class="pillar"><div class="pillar-icon"><svg data-lucide="trending-up" width="18" height="18"></svg></div><div class="pillar-name">Impact</div><div class="pillar-desc">Measurable change in communities, policy and business practice</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- WHAT WE DO — red-tint teaser -->
+<section class="prog-section" id="programmes">
+  <div class="section-inner">
+    <div class="prog-header">
+      <div><div class="eyebrow"><span>Our Work</span></div><h2 class="section-title">What We <em>Do</em></h2></div>
+      <a href="programmes.html" class="view-all-link">View all <svg data-lucide="arrow-right" width="15" height="15"></svg></a>
+    </div>
+    <div class="init-grid">
+      <div class="init-card" onclick="location.href='programmes.html#sdgs'" style="cursor:pointer;">
+        <div class="init-icon"><svg data-lucide="globe-2" width="22" height="22"></svg></div>
+        <div><div class="init-title">SDGs Education &amp; Localisation</div><div class="init-desc">Translating global imperatives into local action — operationalising the SDGs through strategic grant engineering and grassroots frameworks.</div></div>
+      </div>
+      <div class="init-card" onclick="location.href='programmes.html#grants'" style="cursor:pointer;">
+        <div class="init-icon"><svg data-lucide="flask-conical" width="22" height="22"></svg></div>
+        <div><div class="init-title">Research Grant Management</div><div class="init-desc">Identifying and securing high-stakes research funding, bridging theoretical discovery and tangible human impact.</div></div>
+      </div>
+      <div class="init-card" onclick="location.href='programmes.html#conferences'" style="cursor:pointer;">
+        <div class="init-icon"><svg data-lucide="mic" width="22" height="22"></svg></div>
+        <div><div class="init-title">Conferences &amp; Workshops</div><div class="init-desc">High-impact knowledge-sharing events that transform cutting-edge research into scalable innovation.</div></div>
+      </div>
+      <div class="init-card" onclick="location.href='programmes.html#policy'" style="cursor:pointer;">
+        <div class="init-icon"><svg data-lucide="landmark" width="22" height="22"></svg></div>
+        <div><div class="init-title">Policy Advocacy &amp; Advisory</div><div class="init-desc">Evidence-based advisory that helps public and corporate entities architect resilient, future-fit strategies.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS — white -->
+<section class="news-section" id="news" style="background:#fff;border-top:1px solid var(--border);">
+  <div class="section-inner" style="text-align:center;padding-top:80px;padding-bottom:80px;">
+    <div class="eyebrow" style="justify-content:center;"><span>Latest Updates</span></div>
+    <h2 class="section-title" style="margin-top:8px;margin-bottom:32px;">News &amp; <em>Upcoming Programmes</em></h2>
+    <div style="max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;">
+      <a href="news.html" class="news-teaser-card">
+        <img src="images/summer-camp-photo.jpeg" alt="Summer Camp 2026">
+        <div class="news-teaser-body"><span class="news-teaser-tag">Open for Registration</span><div class="news-teaser-title">NBU Pre-University Summer Camp 2026</div></div>
+      </a>
+      <a href="news.html" class="news-teaser-card">
+        <img src="images/ysli-photo.jpeg" alt="YSLI">
+        <div class="news-teaser-body"><span class="news-teaser-tag">24-Month Pilot</span><div class="news-teaser-title">Young Sustainability Leaders Initiative</div></div>
+      </a>
+      <a href="news.html" class="news-teaser-card">
+        <img src="images/pngtree-red-university-lecture-hall-seat-interior-germany-photo-image_2630275.jpg" alt="NBU International Sustainability Conference">
+        <div class="news-teaser-body"><span class="news-teaser-tag">15 Sept 2026</span><div class="news-teaser-title">NBU International Sustainability Conference</div></div>
+      </a>
+    </div>
+    <div style="margin-top:28px;"><a href="news.html" class="btn-outline">View All News <svg data-lucide="arrow-right" width="14" height="14"></svg></a></div>
+  </div>
+</section>
+
+<!-- SDG — deep red-black -->
+<section class="sdg-section" id="sdg">
+  <div class="sdg-inner">
+    <div class="sdg-text">
+      <div class="eyebrow"><span>Global Framework</span></div>
+      <h2 class="section-title">Anchored in<br>the <em>UN SDGs</em></h2>
+      <p>All our programmes, research and partnerships are aligned to the United Nations 2030 Agenda for Sustainable Development. We don't just teach the SDGs — we operationalise them, securing the capital and designing the frameworks necessary to transform high-level goals into measurable human impact.</p>
+      <a href="about.html#sdg" class="btn-primary"><svg data-lucide="external-link" width="15" height="15"></svg>Our SDG Alignment</a>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;">
+  <img src="images/sdg-wheel.png" 
+       alt="UN Sustainable Development Goals" 
+       style="width:100%;max-width:480px;border-radius:16px;filter:drop-shadow(0 8px 32px rgba(0,0,0,0.3));">
+</div>
+  </div>
+</section>
+
+<!-- AFFILIATION — confirmed PRME only -->
+<section style="padding:56px 40px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div style="max-width:1160px;margin:0 auto;text-align:center;">
+    <p style="font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:28px;">Affiliations &amp; Partnerships</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;">
+      <a href="https://www.unprme.org" target="_blank" style="display:flex;align-items:center;gap:14px;padding:20px 32px;background:var(--white);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-sm);transition:box-shadow .2s;text-decoration:none;" onmouseover="this.style.boxShadow='0 8px 24px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow='var(--shadow-sm)'">
+        <img src="prme-logo.svg" alt="PRME" style="height:48px;width:auto;">
+        <div style="text-align:left;">
+          <div style="font-size:15px;font-weight:700;color:var(--ink);">PRME Signatory</div>
+          <div style="font-size:12px;color:var(--faint);">UN Principles for Responsible Management Education</div>
+        </div>
+      </a>
+    </div>
+    <p style="font-size:13px;color:var(--faint);margin-top:28px;font-style:italic;">Additional partnerships and affiliations will be listed here as they are confirmed.</p>
+    <div style="margin-top:20px;"><a href="contact.html" class="btn-outline"><svg data-lucide="handshake" width="15" height="15"></svg>Partner With Us</a></div>
+  </div>
+</section>
+
+<!-- DIRECTOR STRIP — red -->
+<div class="director-strip">
+  <p>For collaborations and partnerships, contact our Acting Director</p>
+  <div class="name">Dr. Marshall Ekpete</div>
+  <a href="tel:+2348065046000"><svg data-lucide="phone" width="18" height="18"></svg>+234 806 504 6000</a>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="cta-title">Ready to Drive <em>Change?</em></h2>
+    <p class="cta-sub">Join Nigeria's leading sustainability research and innovation centre — train, research, and collaborate for a better Africa and a better world.</p>
+    <div class="cta-btns">
+      <a href="programmes.html" style="background:var(--red);color:#fff;padding:13px 28px;border-radius:6px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 28px rgba(224,0,0,0.25)';" onmouseout="this.style.transform='';this.style.boxShadow='';"><svg data-lucide="graduation-cap" width="16" height="16"></svg>Explore Programmes</a>
+      <a href="contact.html" class="btn-outline"><svg data-lucide="handshake" width="16" height="16"></svg>Partner With Us</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="shared.js"></script>
+<script>
+initShared('home');
+
+// Transparent navbar over hero, white on scroll
+const navbar = document.getElementById('navbar');
+const heroSection = document.getElementById('hero-section');
+function updateNav() {
+  const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 0;
+  if (heroBottom > 72) {
+    navbar.classList.add('hero-mode');
+    navbar.classList.remove('scrolled');
+  } else {
+    navbar.classList.remove('hero-mode');
+    navbar.classList.add('scrolled');
+  }
+}
+window.addEventListener('scroll', updateNav);
+updateNav();
+
+// Slider
+let cur=0, total=3, timer;
+function goToSlide(n) {
+  const w = document.getElementById('slidesWrapper');
+  const slides = w.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.slider-dot');
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + total) % total;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  w.style.transform = `translateX(-${cur * 100}%)`;
+  clearInterval(timer);
+  timer = setInterval(() => goToSlide(cur + 1), 6500);
+}
+function nextSlide() { goToSlide(cur + 1); }
+function prevSlide() { goToSlide(cur - 1); }
+timer = setInterval(() => goToSlide(cur + 1), 6500);
+
+// Focus tabs
+function switchTab(i) {
+  document.querySelectorAll('.focus-tab').forEach((t,j) => t.classList.toggle('active', j===i));
+  document.querySelectorAll('.focus-panel').forEach((p,j) => p.classList.toggle('active', j===i));
+}
+</script>
+</body>
+</html>

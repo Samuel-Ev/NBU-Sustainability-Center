@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What We Do — NBU Centre for Sustainability, Research & Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ════════════════════════════════════════
+   WHAT WE DO PAGE — COMPLETE STYLES
+   ════════════════════════════════════════ */
+
+/* ── INTRO ── */
+.prog-intro {
+  padding: 72px 40px 56px;
+  background: #fff;
+}
+.prog-intro p {
+  max-width: 760px;
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-top: 20px;
+}
+
+/* ── WHAT WE DO PILLAR GRID ── */
+.wwd-section {
+  padding: 0 40px 88px;
+  background: #fff;
+}
+.wwd-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.wwd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow .25s, transform .25s;
+  display: flex;
+  flex-direction: column;
+}
+.wwd-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.wwd-card-img { aspect-ratio: 16/9; overflow: hidden; position: relative; }
+.wwd-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wwd-card-number {
+  position: absolute; top: 14px; left: 14px;
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 700;
+}
+.wwd-card-body { padding: 26px 26px 24px; flex: 1; display: flex; flex-direction: column; }
+.wwd-card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(224,0,0,0.08); border: 1px solid rgba(224,0,0,0.18);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+}
+.wwd-card-icon svg { color: var(--red); }
+.wwd-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--ink); line-height: 1.25; margin-bottom: 10px;
+}
+.wwd-card-excerpt { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; flex: 1; }
+.wwd-card-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--red); }
+
+/* ── WWD DETAIL MODAL ── */
+.news-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(3px); z-index:600; opacity:0; pointer-events:none; transition:opacity .3s; display:flex; align-items:center; justify-content:center; padding:24px; }
+.news-modal-overlay.open { opacity:1; pointer-events:all; }
+.news-modal { background:#fff; border-radius:16px; max-width:1150px; width:100%; max-height:88vh; overflow-y:auto; box-shadow:0 24px 80px rgba(0,0,0,0.3); transform:scale(.94) translateY(20px); transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+.news-modal-overlay.open .news-modal { transform:scale(1) translateY(0); }
+.news-modal-close { position:absolute; top:18px; right:18px; width:38px; height:38px; border-radius:50%; background:#f0f0f0; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; transition:background .2s; }
+.news-modal-close:hover { background:var(--red); }
+.news-modal-close svg { color:#555; pointer-events:none; transition:color .2s; }
+.news-modal-close:hover svg { color:#fff; }
+.wwd-modal-inner { display:grid; grid-template-columns:340px 1fr; }
+.wwd-modal-img-col { height:100%; min-height:380px; background:var(--ash); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.wwd-modal-img-col img { width:100%; height:100%; object-fit:cover; display:block; }
+.wwd-modal-img-col img[src$=".svg"] { object-fit:contain; padding:24px; width:100%; height:100%; box-sizing:border-box; }
+.wwd-modal-body { padding:36px 36px 36px 32px; }
+.wwd-modal-badge { display:inline-block; background:rgba(224,0,0,0.08); color:var(--red); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 12px; border-radius:5px; margin-bottom:14px; }
+.wwd-modal-title { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:700; color:var(--ink); line-height:1.15; margin-bottom:20px; }
+.wwd-modal-text p { font-size:14.5px; color:var(--muted); line-height:1.85; margin-bottom:14px; }
+.wwd-modal-text strong { color:var(--ink); }
+.wwd-modal-actions { display:flex; gap:12px; margin-top:24px; flex-wrap:wrap; }
+@media (max-width:700px) {
+  .wwd-modal-inner { grid-template-columns:1fr; }
+  .wwd-modal-img-col { min-height:220px; }
+  .wwd-modal-body { padding:28px 24px; }
+}
+
+/* ── CUSTOMISED PROGRAMMES — light ash ── */
+.custom-section {
+  background: var(--ash);
+  padding: 88px 40px;
+  border-top: 3px solid var(--red);
+}
+.custom-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.custom-text .eyebrow::before { background: var(--red); }
+.custom-text .eyebrow span { color: var(--red); }
+.custom-text .section-title { color: var(--ink); margin-top: 8px; margin-bottom: 18px; }
+.custom-text .section-title em { color: var(--red); font-style: italic; }
+.custom-text p { font-size: 14.5px; color: var(--muted); line-height: 1.85; margin-bottom: 28px; }
+.custom-features { display: flex; flex-direction: column; gap: 16px; }
+.custom-feature { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 1px solid var(--ash-border); border-radius: 10px; padding: 20px 18px; transition: box-shadow .2s; }
+.custom-feature:hover { box-shadow: var(--shadow-sm); }
+.custom-feature-icon { width: 44px; height: 44px; border-radius: 8px; background: rgba(224,0,0,0.08); border: 1px solid rgba(224,0,0,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.custom-feature-icon svg { color: var(--red); }
+.custom-feature-text { display: flex; flex-direction: column; gap: 5px; }
+.custom-feature-text strong { font-size: 14.5px; font-weight: 700; color: var(--ink); display: block; }
+.custom-feature-text span { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+/* ── HOW TO APPLY — surface ── */
+.apply-section { padding: 88px 40px; background: var(--surface); border-top: 1px solid var(--border); }
+.apply-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+.apply-inner .eyebrow { justify-content: center; }
+.apply-inner .section-title { margin: 8px 0 20px; }
+.apply-inner > p { font-size: 15px; color: var(--muted); line-height: 1.85; margin-bottom: 36px; }
+.apply-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .custom-inner { grid-template-columns: 1fr; gap: 40px; }
+  .wwd-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .prog-intro, .wwd-section, .custom-section, .apply-section {
+    padding-left: 20px; padding-right: 20px;
+  }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero programmes-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><svg data-lucide="chevron-right" width="14" height="14"></svg><span>What We Do</span></div>
+    <h1 class="page-hero-title">What We <em>Do</em></h1>
+    <p class="page-hero-sub">We translate global sustainability commitments into local, measurable action — through education, research funding, dialogue and policy. Here is how.</p>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="prog-intro">
+  <div class="section-inner">
+    <div class="eyebrow"><span>Our Work</span></div>
+    <h2 class="section-title">Four Pillars of <em>Impact</em></h2>
+    <p>At the Centre, we don't just study sustainability challenges — we engineer solutions. Our work spans four interconnected pillars: localising the SDGs into grassroots action, securing and stewarding research funding, convening high-impact dialogue, and advising policy. Click any pillar below to explore it in depth.</p>
+  </div>
+</section>
+
+<!-- WHAT WE DO GRID -->
+<section class="wwd-section">
+  <div class="wwd-grid">
+
+    <div class="wwd-card" id="sdgs" onclick="openWwdModal('sdgs')">
+      <div class="wwd-card-img">
+        <img src="images/summer-camp-photo.jpeg" alt="SDGs Education and Localisation">
+        <div class="wwd-card-number">01</div>
+      </div>
+      <div class="wwd-card-body">
+        <div class="wwd-card-icon"><svg data-lucide="globe-2" width="20" height="20"></svg></div>
+        <div class="wwd-card-title">SDGs Education &amp; Localisation</div>
+        <div class="wwd-card-excerpt">We translate global imperatives into local action — operationalising the SDGs rather than simply teaching them.</div>
+        <span class="wwd-card-link">Read more <svg data-lucide="arrow-right" width="13" height="13"></svg></span>
+      </div>
+    </div>
+
+    <div class="wwd-card" id="grants" onclick="openWwdModal('grants')">
+      <div class="wwd-card-img">
+        <img src="images/precision-medicine-scientist-collaborating-laboratory.webp" alt="Research Grant Management">
+        <div class="wwd-card-number">02</div>
+      </div>
+      <div class="wwd-card-body">
+        <div class="wwd-card-icon"><svg data-lucide="coins" width="20" height="20"></svg></div>
+        <div class="wwd-card-title">Research Grant Management</div>
+        <div class="wwd-card-excerpt">We identify and secure high-stakes research funding, bridging theoretical discovery and tangible human impact.</div>
+        <span class="wwd-card-link">Read more <svg data-lucide="arrow-right" width="13" height="13"></svg></span>
+      </div>
+    </div>
+
+    <div class="wwd-card" id="conferences" onclick="openWwdModal('conferences')">
+      <div class="wwd-card-img">
+        <img src="images/meeting_conference_seminar_event-725049.jpg!d" alt="Conferences and Workshops">
+        <div class="wwd-card-number">03</div>
+      </div>
+      <div class="wwd-card-body">
+        <div class="wwd-card-icon"><svg data-lucide="presentation" width="20" height="20"></svg></div>
+        <div class="wwd-card-title">Conferences &amp; Workshops</div>
+        <div class="wwd-card-excerpt">High-impact knowledge-sharing events that turn cutting-edge research into scalable innovation.</div>
+        <span class="wwd-card-link">Read more <svg data-lucide="arrow-right" width="13" height="13"></svg></span>
+      </div>
+    </div>
+
+    <div class="wwd-card" id="policy" onclick="openWwdModal('policy')">
+      <div class="wwd-card-img">
+        <img src="images/keir-starmer-first-cabinet-2XG2R9C-2880px.jpg" alt="Policy Advocacy and Advisory">
+        <div class="wwd-card-number">04</div>
+      </div>
+      <div class="wwd-card-body">
+        <div class="wwd-card-icon"><svg data-lucide="landmark" width="20" height="20"></svg></div>
+        <div class="wwd-card-title">Policy Advocacy &amp; Advisory</div>
+        <div class="wwd-card-excerpt">Evidence-based advisory that helps public and corporate entities architect resilient, future-fit strategies.</div>
+        <span class="wwd-card-link">Read more <svg data-lucide="arrow-right" width="13" height="13"></svg></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT WE DO DETAIL MODAL -->
+<div class="news-modal-overlay" id="wwdModalOverlay" onclick="if(event.target===this)closeWwdModal()">
+  <div class="news-modal" id="wwdModal" style="position:relative;">
+    <button class="news-modal-close" onclick="closeWwdModal()" aria-label="Close"><svg data-lucide="x" width="18" height="18"></svg></button>
+    <div id="wwdModalContent" class="wwd-modal-inner"></div>
+  </div>
+</div>
+
+
+<section class="custom-section">
+  <div class="custom-inner">
+    <div class="custom-text">
+      <div class="eyebrow"><span>Bespoke Solutions</span></div>
+      <h2 class="section-title">Customised &amp; Open <em>Enrolment</em> Programmes</h2>
+      <p>Our Customised and Open Enrolment Programmes are designed to equip you and your organisations to enhance performance and improve social and environmental impact in the medium and long term. We partner with businesses to provide customised, in-house management development and training programmes.</p>
+      <a href="contact.html" class="btn-primary"><svg data-lucide="mail" width="15" height="15"></svg>Request a Customised Programme</a>
+    </div>
+    <div class="custom-features">
+      <div class="custom-feature">
+        <div class="custom-feature-icon"><svg data-lucide="target" width="20" height="20"></svg></div>
+        <div class="custom-feature-text"><strong>Tailored to Your Organisation</strong><span>Programme content, duration and delivery method designed around your specific needs and industry context</span></div>
+      </div>
+      <div class="custom-feature">
+        <div class="custom-feature-icon"><svg data-lucide="users" width="20" height="20"></svg></div>
+        <div class="custom-feature-text"><strong>Expert Faculty</strong><span>Delivered by leading academics, researchers and industry practitioners with deep sustainability expertise</span></div>
+      </div>
+      <div class="custom-feature">
+        <div class="custom-feature-icon"><svg data-lucide="map-pin" width="20" height="20"></svg></div>
+        <div class="custom-feature-text"><strong>Flexible Delivery</strong><span>On-campus, at your premises or fully online — we adapt to your schedule and location</span></div>
+      </div>
+      <div class="custom-feature">
+        <div class="custom-feature-icon"><svg data-lucide="award" width="20" height="20"></svg></div>
+        <div class="custom-feature-text"><strong>Certified Learning</strong><span>Participants receive an NBU Centre for Sustainability certificate upon successful programme completion</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO APPLY -->
+<section class="apply-section">
+  <div class="apply-inner">
+    <div class="eyebrow"><span>Admissions</span></div>
+    <h2 class="section-title">How to <em>Get Involved</em></h2>
+    <p>Our admissions process will be detailed here once programmes launch. For now, please reach out directly to express your interest and our team will respond within 2 working days.</p>
+    <div class="apply-actions">
+      <a href="contact.html" class="btn-primary"><svg data-lucide="mail" width="15" height="15"></svg>Contact Us</a>
+      <a href="tel:+2348065046000" class="btn-outline"><svg data-lucide="phone" width="15" height="15"></svg>+234 806 504 6000</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>
+initShared('programmes');
+document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('navbar');if(n)n.classList.add('scrolled');});
+
+const WWD_DATA = {
+  sdgs: {
+    icon: 'globe-2',
+    badge: 'Pillar 01',
+    title: 'SDGs Education & Localisation',
+    img: 'images/summer-camp-photo.jpeg',
+    body: `
+      <p>We translate global imperatives into local action. Through Sustainable Development Goals literacy and strategic grant engineering, we serve as a vital conduit for sustainable development in Nigerian communities and institutions.</p>
+      <p>We don't just teach the SDGs; we <strong>operationalise them</strong> — securing the capital and designing the grassroots frameworks necessary to transform high-level goals into measurable human impact.</p>
+      <p>This pillar underpins flagship initiatives such as the <strong>Young Sustainability Leaders Initiative</strong>, which trains thousands of secondary school students across Nigeria as certified green-economy assets.</p>
+    `,
+    actions: `<a href="initiatives.html#ysli" class="btn-primary"><svg data-lucide="sprout" width="15" height="15"></svg>See YSLI in Action</a><a href="contact.html" class="btn-outline"><svg data-lucide="mail" width="15" height="15"></svg>Enquire</a>`
+  },
+  grants: {
+    icon: 'coins',
+    badge: 'Pillar 02',
+    title: 'Research Grant Management',
+    img: 'images/ysli-photo.jpeg',
+    body: `
+      <p>As a premier British university in Nigeria, the Centre serves as a catalyst for transdisciplinary research and disruptive innovation. We proactively identify and secure high-stakes research funding, stewarding these resources to bridge the gap between theoretical discovery and tangible human impact.</p>
+      <p>We don't just study the future — <strong>we engineer the solutions that define it.</strong> Our grant management work spans proposal development, donor relations, compliance and impact reporting across multiple sustainability-focused funding streams.</p>
+    `,
+    actions: `<a href="research.html#grants" class="btn-primary"><svg data-lucide="arrow-right" width="15" height="15"></svg>Our Research</a><a href="contact.html#partner" class="btn-outline"><svg data-lucide="handshake" width="15" height="15"></svg>Funding Partnership</a>`
+  },
+  conferences: {
+    icon: 'presentation',
+    badge: 'Pillar 03',
+    title: 'Conferences & Workshops',
+    img: 'images/conference-illustration.svg',
+    body: `
+      <p>The Centre curates high-impact conferences and collaborative workshops that transform cutting-edge research into scalable innovation — fostering the high-level dialogue and knowledge-sharing necessary to tackle the world's most pressing sustainability challenges.</p>
+      <p>Our flagship event, the <strong>NBU International Sustainability Conference</strong>, convenes researchers, policymakers and industry leaders annually. We also run smaller, focused workshops throughout the year for students, faculty and corporate partners.</p>
+    `,
+    actions: `<a href="news.html#events" class="btn-primary"><svg data-lucide="calendar" width="15" height="15"></svg>Upcoming Events</a><a href="contact.html" class="btn-outline"><svg data-lucide="mail" width="15" height="15"></svg>Enquire</a>`
+  },
+  policy: {
+    icon: 'landmark',
+    badge: 'Pillar 04',
+    title: 'Policy Advocacy & Advisory',
+    img: 'images/policy-illustration.svg',
+    body: `
+      <p>At the Centre, we serve as a strategic catalyst for systemic change. Through evidence-based policy advocacy and bespoke advisory, we partner with public and corporate entities to dismantle legacy mindsets and architect resilient, future-fit strategies.</p>
+      <p>We don't just recommend initiatives — <strong>we redefine the intersection between policy, profit and planetary health.</strong> Our advisory work has informed institutional strategy across regulatory compliance, ESG reporting and sustainability governance.</p>
+    `,
+    actions: `<a href="contact.html#partner" class="btn-primary"><svg data-lucide="handshake" width="15" height="15"></svg>Partner With Us</a><a href="contact.html" class="btn-outline"><svg data-lucide="mail" width="15" height="15"></svg>Contact Us</a>`
+  }
+};
+
+function openWwdModal(key) {
+  const data = WWD_DATA[key];
+  if (!data) return;
+  const content = document.getElementById('wwdModalContent');
+  content.innerHTML = `
+    <div class="wwd-modal-img-col">${data.img ? `<img src="${data.img}" alt="${data.title}">` : ''}</div>
+    <div class="wwd-modal-body">
+      <span class="wwd-modal-badge">${data.badge}</span>
+      <h2 class="wwd-modal-title">${data.title}</h2>
+      <div class="wwd-modal-text">${data.body}</div>
+      <div class="wwd-modal-actions">${data.actions}</div>
+    </div>
+  `;
+  document.getElementById('wwdModalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeWwdModal() {
+  document.getElementById('wwdModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeWwdModal();
+});
+
+// Open modal directly if URL has a matching hash (cross-page linking)
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = location.hash.replace('#', '');
+  if (WWD_DATA[hash]) setTimeout(() => openWwdModal(hash), 300);
+});
+</script>
+</body>
+</html>

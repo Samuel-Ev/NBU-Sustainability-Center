@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — NBU Centre for Sustainability, Research & Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ════════════════════════════════════════
+   ABOUT PAGE — COMPLETE STYLES
+   ════════════════════════════════════════ */
+
+/* ── INTRO SECTION ── */
+.about-intro {
+  padding: 88px 40px;
+  background: #fff;
+}
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  max-width: 1160px;
+  margin: 0 auto;
+  align-items: center;
+}
+.intro-text p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+.intro-text p strong { color: var(--ink); font-weight: 700; }
+.intro-text p a { color: var(--green); font-weight: 600; }
+.intro-img {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: var(--shadow-lg);
+}
+.intro-img img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+.intro-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(46,125,50,0.35) 0%, rgba(0,0,0,0.1) 100%);
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  padding: 20px;
+}
+.intro-img-overlay svg { color: rgba(255,255,255,0.15); }
+
+/* ── VISION / MISSION / PRME — light ash ── */
+.vmoc-section {
+  padding: 88px 40px;
+  background: var(--ash);
+  border-top: 3px solid var(--red);
+}
+.vmoc-section .section-inner { max-width: 1160px; margin: 0 auto; }
+.vmoc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.vmoc-card {
+  background: #fff;
+  border: 1px solid var(--ash-border);
+  border-top: 3px solid var(--red);
+  border-radius: 10px;
+  padding: 32px 26px;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.vmoc-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+.vmoc-icon {
+  width: 48px; height: 48px;
+  border-radius: 10px;
+  background: rgba(224,0,0,0.09);
+  border: 1px solid rgba(224,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.vmoc-icon svg { color: var(--red); }
+.vmoc-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: .13em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 10px;
+}
+.vmoc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--ink); line-height: 1.25;
+  margin-bottom: 14px;
+}
+.vmoc-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* ── OBJECTIVES — white ── */
+.objectives-section { padding: 88px 40px; background: #fff; }
+.obj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 44px;
+}
+.obj-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 26px 22px;
+  border: 1px solid var(--border-m);
+  border-top: 3px solid var(--red);
+  transition: box-shadow .2s, transform .2s;
+}
+.obj-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.obj-icon {
+  width: 44px; height: 44px;
+  background: rgba(224,0,0,0.07);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.obj-icon svg { color: var(--red); }
+.obj-title {
+  font-size: 14px; font-weight: 700;
+  color: var(--ink); line-height: 1.45;
+}
+.obj-text { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 8px; }
+
+/* ── CORE VALUES — light surface ── */
+.values-section {
+  padding: 88px 40px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 44px;
+}
+.value-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  transition: box-shadow .2s, transform .2s;
+}
+.value-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+.value-icon {
+  width: 42px; height: 42px;
+  background: rgba(224,0,0,0.07);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.value-icon svg { color: var(--red); }
+.value-name {
+  font-size: 15px; font-weight: 700;
+  color: var(--ink); margin-bottom: 8px;
+}
+.value-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+/* ── TEAM — white ── */
+.team-section {
+  padding: 88px 40px;
+  background: #fff;
+  border-top: 1px solid var(--border);
+}
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 44px;
+}
+.team-card {
+  background: var(--surface);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: box-shadow .25s, transform .25s;
+  cursor: pointer;
+}
+.team-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+.team-photo {
+  height: 240px;
+  background: var(--ash);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.team-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: top; display: block;
+}
+.team-photo svg { color: rgba(0,0,0,0.15); }
+.team-body { padding: 24px 20px; }
+.team-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--ink); margin-bottom: 4px;
+}
+.team-role {
+  font-size: 11.5px; font-weight: 700;
+  color: var(--red); text-transform: uppercase;
+  letter-spacing: .07em; margin-bottom: 12px;
+}
+.team-bio {
+  font-size: 13.5px; color: var(--muted);
+  line-height: 1.7; margin-bottom: 16px;
+}
+.team-contact { display: flex; gap: 8px; margin-bottom: 14px; }
+.team-contact a {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-m);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, border-color .2s;
+}
+.team-contact a:hover { background: var(--red); border-color: var(--red); }
+.team-contact a svg { color: var(--muted); }
+.team-contact a:hover svg { color: #fff; }
+.team-view-more { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--red); }
+
+/* ── MODAL (shared pattern: news + team) ── */
+.news-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(3px); z-index:600; opacity:0; pointer-events:none; transition:opacity .3s; display:flex; align-items:center; justify-content:center; padding:24px; }
+.news-modal-overlay.open { opacity:1; pointer-events:all; }
+.news-modal { background:#fff; border-radius:16px; max-width:1150px; width:100%; max-height:88vh; overflow-y:auto; box-shadow:0 24px 80px rgba(0,0,0,0.3); transform:scale(.94) translateY(20px); transition:transform .3s cubic-bezier(.34,1.56,.64,1); }
+.news-modal-overlay.open .news-modal { transform:scale(1) translateY(0); }
+.news-modal-close { position:absolute; top:18px; right:18px; width:38px; height:38px; border-radius:50%; background:#f0f0f0; border:none; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:5; transition:background .2s; }
+.news-modal-close:hover { background:var(--red); }
+.news-modal-close svg { color:#555; pointer-events:none; transition:color .2s; }
+.news-modal-close:hover svg { color:#fff; }
+
+/* Team modal — photo beside text layout */
+.team-modal-inner { display:grid; grid-template-columns:340px 1fr; }
+.team-modal-photo { height:100%; min-height:380px; background:var(--ash); }
+.team-modal-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.team-modal-body { padding:36px 36px 36px 32px; }
+.team-modal-role { display:inline-block; background:rgba(224,0,0,0.08); color:var(--red); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 12px; border-radius:5px; margin-bottom:14px; }
+.team-modal-name { font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:700; color:var(--ink); line-height:1.15; margin-bottom:18px; }
+.team-modal-text p { font-size:14px; color:var(--muted); line-height:1.85; margin-bottom:14px; }
+.team-modal-text strong { color:var(--ink); }
+.team-modal-contact { display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+@media (max-width:700px) {
+  .team-modal-inner { grid-template-columns:1fr; }
+  .team-modal-photo { min-height:220px; }
+  .team-modal-body { padding:28px 24px; }
+}
+
+/* ── SDG SECTION — light ash ── */
+.sdg-full-section {
+  padding: 88px 40px;
+  background: var(--ash);
+  border-top: 3px solid var(--green);
+}
+.sdg-full-inner { max-width: 1160px; margin: 0 auto; }
+.sdg-full-inner .eyebrow::before { background: var(--green); }
+.sdg-full-inner .eyebrow span { color: var(--green); }
+.sdg-full-inner .section-title { color: var(--ink); margin-top: 8px; margin-bottom: 16px; }
+.sdg-full-inner .section-title em { color: var(--green); font-style: italic; }
+.sdg-full-inner > p { font-size: 15px; color: var(--muted); line-height: 1.85; max-width: 700px; margin-bottom: 0; }
+.sdg-full-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin-top: 44px;
+}
+.sdg-full-item {
+  border-radius: 8px; overflow: hidden;
+  aspect-ratio: 1/1; opacity: .92;
+  transition: transform .2s, opacity .2s, box-shadow .2s;
+}
+.sdg-full-item:hover { transform: scale(1.06); opacity: 1; box-shadow: 0 6px 24px rgba(0,0,0,0.18); }
+.sdg-full-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ── VMOC light section overrides ── */
+.vmoc-eyebrow::before { background: var(--red); }
+.vmoc-eyebrow span { color: var(--red); }
+.vmoc-title-main { color: var(--ink); }
+.vmoc-title-main em { color: var(--red); font-style: italic; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .obj-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 900px) {
+  .about-intro-grid { grid-template-columns: 1fr; gap: 40px; }
+  .intro-img { aspect-ratio: 16/9; }
+  .vmoc-grid { grid-template-columns: 1fr; }
+  .obj-grid { grid-template-columns: repeat(2, 1fr); }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .sdg-full-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+  .about-intro, .vmoc-section, .objectives-section,
+  .values-section, .team-section, .sdg-full-section {
+    padding-left: 20px; padding-right: 20px;
+  }
+  .obj-grid, .values-grid, .team-grid { grid-template-columns: 1fr; }
+  .sdg-full-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero about-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><svg data-lucide="chevron-right" width="14" height="14"></svg><span>About</span></div>
+    <h1 class="page-hero-title">About the <em>Centre</em></h1>
+    <p class="page-hero-sub">The NBU Centre for Sustainability, Research &amp; Innovation — a dynamic nexus where academic rigor meets transformative action, advancing the frontiers of sustainable futures.</p>
+  </div>
+</div>
+
+<!-- ABOUT INTRO -->
+<section class="about-intro">
+  <div class="section-inner">
+    <div class="about-intro-grid">
+      <div class="intro-text">
+        <div class="eyebrow"><span>About the Centre</span></div>
+        <h2 class="section-title" style="margin-bottom:24px;">Advancing the Frontiers of <em>Sustainable</em> Futures</h2>
+        <p>The Centre for Sustainability, Research and Innovation at the Nigerian British University stands as a dynamic nexus where academic rigor meets transformative action. By integrating high-level research with cutting-edge innovation, the Centre is dedicated to <strong>architecting more resilient and sustainable futures</strong>.</p>
+        <p>As an institution committed to the United Nations Principles for Responsible Management Education (PRME), the Centre is a cornerstone of our mission to drive transformative change by conducting interdisciplinary research and developing innovative, real-world solutions that address global sustainability challenges.</p>
+        <p>We welcome enquiries regarding collaborations and partnerships. Please reach out to our <strong>Acting Director, Dr. Marshall Ekpete</strong>, via <a href="tel:+2348065046000" style="color:var(--green);font-weight:600;">+234 806 504 6000</a>.</p>
+        <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn-primary"><svg data-lucide="handshake" width="15" height="15"></svg>Partner With Us</a>
+          <a href="research.html" class="btn-outline"><svg data-lucide="microscope" width="15" height="15"></svg>Our Research</a>
+        </div>
+      </div>
+      <div class="intro-img">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80" alt="NBU Sustainability Centre">
+        <div class="intro-img-overlay">
+          <svg data-lucide="leaf" width="120" height="120"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION, MISSION, OBJECTIVES -->
+<section class="vmoc-section" id="vision">
+  <div class="section-inner">
+    <div class="eyebrow vmoc-eyebrow"><span>Our Foundation</span></div>
+    <h2 class="section-title vmoc-title-main" style="margin-top:8px;">Vision, Mission &amp; <em>Core Values</em></h2>
+    <div class="vmoc-grid">
+      <div class="vmoc-card">
+        <div class="vmoc-icon"><svg data-lucide="eye" width="24" height="24"></svg></div>
+        <div class="vmoc-label">Vision</div>
+        <div class="vmoc-title">A Topmost Centre for Global Sustainability</div>
+        <div class="vmoc-text">To be a topmost Centre for accelerating global sustainability solutions through research and innovation — setting the standard for responsible management education across Africa.</div>
+      </div>
+      <div class="vmoc-card">
+        <div class="vmoc-icon"><svg data-lucide="target" width="24" height="24"></svg></div>
+        <div class="vmoc-label">Mission</div>
+        <div class="vmoc-title">Drive Transformative Change</div>
+        <div class="vmoc-text">To drive transformative change by conducting interdisciplinary research on development, climate change, circular economy and all sustainability-related issues in Nigeria and across the globe.</div>
+      </div>
+      <div class="vmoc-card">
+        <div class="vmoc-icon"><svg data-lucide="flag" width="24" height="24"></svg></div>
+        <div class="vmoc-label">PRME Commitment</div>
+        <div class="vmoc-title">United Nations Global Compact</div>
+        <div class="vmoc-text">As a PRME signatory under the UN Global Compact, we integrate the Principles for Responsible Management Education into all our programmes, research and institutional practice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="objectives-section">
+  <div class="section-inner">
+    <div class="eyebrow"><span>Our Objectives</span></div>
+    <h2 class="section-title">What We Set Out to <em>Achieve</em></h2>
+    <div class="obj-grid">
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="book-open" width="22" height="22"></svg></div><div class="obj-title">Advancing Sustainability Knowledge</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="microscope" width="22" height="22"></svg></div><div class="obj-title">Research Excellence &amp; Innovation</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="mic" width="22" height="22"></svg></div><div class="obj-title">Organise Conferences, Workshops &amp; Public Lectures</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="globe-2" width="22" height="22"></svg></div><div class="obj-title">Implementation of SDGs</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="coins" width="22" height="22"></svg></div><div class="obj-title">Grants Management</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="landmark" width="22" height="22"></svg></div><div class="obj-title">Policy Advice &amp; Advocacy on Sustainability</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="users" width="22" height="22"></svg></div><div class="obj-title">Fostering Community Engagement &amp; Research</div></div>
+      <div class="obj-card"><div class="obj-icon"><svg data-lucide="sparkles" width="22" height="22"></svg></div><div class="obj-title">Nurturing a Culture of Sustainability at NBU</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE VALUES -->
+<section class="values-section">
+  <div class="section-inner">
+    <div class="eyebrow"><span>Core Values</span></div>
+    <h2 class="section-title">What We <em>Stand</em> For</h2>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon"><svg data-lucide="shield" width="20" height="20"></svg></div><div class="value-name">Ethical Stewardship</div><div class="value-desc">We uphold the highest standards of ethical conduct in all our research, education and stakeholder engagement — leading by example in responsible management.</div></div>
+      <div class="value-card"><div class="value-icon"><svg data-lucide="git-merge" width="20" height="20"></svg></div><div class="value-name">Transdisciplinary Collaboration</div><div class="value-desc">We break down academic silos to foster collaboration across disciplines, institutions and sectors — because sustainability challenges require joined-up solutions.</div></div>
+      <div class="value-card"><div class="value-icon"><svg data-lucide="scale" width="20" height="20"></svg></div><div class="value-name">Equity &amp; Social Justice</div><div class="value-desc">We ensure that sustainability solutions are inclusive and equitable — recognising that the communities most affected by sustainability challenges must be at the centre of every solution.</div></div>
+      <div class="value-card"><div class="value-icon"><svg data-lucide="eye" width="20" height="20"></svg></div><div class="value-name">Transparency &amp; Accountability</div><div class="value-desc">We hold ourselves accountable to our stakeholders, our community and the planet — being open about our processes, decisions and the impact of our work.</div></div>
+      <div class="value-card"><div class="value-icon"><svg data-lucide="anchor" width="20" height="20"></svg></div><div class="value-name">Resilience</div><div class="value-desc">We build resilient systems, institutions and communities that can adapt and thrive in the face of environmental, economic and social change.</div></div>
+      <div class="value-card"><div class="value-icon"><svg data-lucide="zap" width="20" height="20"></svg></div><div class="value-name">Innovation &amp; Creativity</div><div class="value-desc">We embrace bold, creative approaches to sustainability challenges — designing solutions that are as innovative as they are impactful, engineering the future rather than just studying it.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="team">
+  <div class="section-inner">
+    <div class="eyebrow"><span>Our People</span></div>
+    <h2 class="section-title">Meet the <em>Team</em></h2>
+    <div class="team-grid">
+      <div class="team-card" onclick="openTeamModal('ekpete')">
+        <div class="team-photo">
+           <img src="images/dr-ekpete-photo.jpeg" alt="Dr. Marshall Ekpete" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="team-body">
+          <div class="team-name">Dr. Marshall Ekpete</div>
+          <div class="team-role">Acting Director, Sustainability Centre</div>
+          <div class="team-bio">Dr. Ekpete leads the NBU Centre for Sustainability, Research &amp; Innovation, driving the Centre's mission to advance sustainable development across Nigeria and Africa through research, education and stakeholder engagement.</div>
+          <div class="team-contact" onclick="event.stopPropagation()">
+            <a href="tel:+2348065046000"><svg data-lucide="phone" width="15" height="15"></svg></a>
+            <a href="mailto:info@nbu.edu.ng"><svg data-lucide="mail" width="15" height="15"></svg></a>
+          </div>
+          <span class="team-view-more">View full profile <svg data-lucide="arrow-right" width="13" height="13"></svg></span>
+        </div>
+      </div>
+      <!-- Additional team profiles will be listed here once provided -->
+      <div class="team-card" style="display:flex;align-items:center;justify-content:center;min-height:200px;background:var(--surface);border:1.5px dashed var(--border);cursor:default;">
+        <div style="text-align:center;padding:32px 24px;">
+          <svg data-lucide="user-plus" width="36" height="36" style="color:var(--faint);margin:0 auto 12px;display:block;"></svg>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">More Team Profiles Coming Soon</div>
+          <div style="font-size:13px;color:var(--faint);line-height:1.6;">Additional team members will be introduced here shortly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM DETAIL MODAL -->
+<div class="news-modal-overlay" id="teamModalOverlay" onclick="if(event.target===this)closeTeamModal()">
+  <div class="news-modal" id="teamModal" style="position:relative;">
+    <button class="news-modal-close" onclick="closeTeamModal()" aria-label="Close"><svg data-lucide="x" width="18" height="18"></svg></button>
+    <div id="teamModalContent" class="team-modal-inner"></div>
+  </div>
+</div>
+
+<!-- SDG FULL -->
+<section class="sdg-full-section" id="sdg">
+  <div class="sdg-full-inner">
+    <div class="eyebrow"><span>Global Alignment</span></div>
+    <h2 class="section-title" style="color:var(--ink);margin-top:8px;margin-bottom:16px;">Our <em style="color:var(--green);">SDG</em> Commitment</h2>
+    <p style="font-size:15px;color:var(--muted);line-height:1.8;max-width:700px;">All our programmes, research and partnerships are aligned to the United Nations 2030 Agenda. We don't just teach the SDGs — we operationalise them, securing the capital and designing the grassroots frameworks necessary to transform high-level goals into measurable human impact.</p>
+  <div class="sdg-full-grid">
+    <a href="https://sdgs.un.org/goals/goal1" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-01.jpg" alt="No Poverty"></a>
+    <a href="https://sdgs.un.org/goals/goal2" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-02.jpg" alt="Zero Hunger"></a>
+    <a href="https://sdgs.un.org/goals/goal3" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-03.jpg" alt="Good Health"></a>
+    <a href="https://sdgs.un.org/goals/goal4" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-04.jpg" alt="Quality Education"></a>
+    <a href="https://sdgs.un.org/goals/goal5" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-05.jpg" alt="Gender Equality"></a>
+    <a href="https://sdgs.un.org/goals/goal6" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-06.jpg" alt="Clean Water"></a>
+    <a href="https://sdgs.un.org/goals/goal7" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-07.jpg" alt="Clean Energy"></a>
+    <a href="https://sdgs.un.org/goals/goal8" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-08.jpg" alt="Decent Work"></a>
+    <a href="https://sdgs.un.org/goals/goal9" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-09.jpg" alt="Industry &amp; Innovation"></a>
+    <a href="https://sdgs.un.org/goals/goal10" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-10.jpg" alt="Reduced Inequalities"></a>
+    <a href="https://sdgs.un.org/goals/goal11" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-11.jpg" alt="Sustainable Cities"></a>
+    <a href="https://sdgs.un.org/goals/goal12" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-12.jpg" alt="Responsible Consumption"></a>
+    <a href="https://sdgs.un.org/goals/goal13" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" alt="Climate Action"></a>
+    <a href="https://sdgs.un.org/goals/goal14" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-14.jpg" alt="Life Below Water"></a>
+    <a href="https://sdgs.un.org/goals/goal15" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-15.jpg" alt="Life on Land"></a>
+    <a href="https://sdgs.un.org/goals/goal16" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-16.jpg" alt="Peace &amp; Justice"></a>
+    <a href="https://sdgs.un.org/goals/goal17" target="_blank" class="sdg-full-item"><img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-17.jpg" alt="Partnerships"></a>
+  </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>initShared('about');
+
+const TEAM_DATA = {
+  ekpete: {
+    photo: 'images/dr-ekpete-photo.jpeg',
+    role: 'Acting Director, Sustainability Centre',
+    name: 'Dr. Marshall Ekpete',
+    bio: `
+      <p><strong>Dr Marshall Simon Ekpete</strong> is a Nigerian academic, financial analyst, and consultant. He is currently a Lecturer and Director of the Centre for Sustainability, Research, and Innovation at the Nigerian British University, and holds a PhD in Banking and Finance.</p>
+      <p>Dr Ekpete teaches finance, banking, insurance, and sustainability-focused disciplines. His interdisciplinary research covers quantitative finance, financial markets, sustainable/climate finance, FinTech, financial modelling, data analytics and sustainability. A widely published scholar, his work in high-impact, peer-reviewed journals focuses primarily on macroeconomic modelling and financial service industry dynamics.</p>
+      <p>Prior to joining Nigerian British University, he bridged higher education teaching with corporate roles across audit, assurance, financial reporting, and management consulting. His corporate expertise spans regulatory compliance, systemic risk management, and the design of development initiatives aligned with the UN Sustainable Development Goals (SDGs).</p>
+    `,
+    contact: [
+      { icon: 'phone', href: 'tel:+2348065046000', label: '+234 806 504 6000' },
+      { icon: 'mail', href: 'mailto:info@nbu.edu.ng', label: 'info@nbu.edu.ng' }
+    ]
+  }
+};
+
+function openTeamModal(key) {
+  const data = TEAM_DATA[key];
+  if (!data) return;
+  const content = document.getElementById('teamModalContent');
+  content.innerHTML = `
+    <div class="team-modal-photo"><img src="${data.photo}" alt="${data.name}"></div>
+    <div class="team-modal-body">
+      <span class="team-modal-role">${data.role}</span>
+      <h2 class="team-modal-name">${data.name}</h2>
+      <div class="team-modal-text">${data.bio}</div>
+      <div class="team-modal-contact">
+        ${data.contact.map(c => `<a href="${c.href}" class="btn-outline"><svg data-lucide="${c.icon}" width="14" height="14"></svg>${c.label}</a>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('teamModalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeTeamModal() {
+  document.getElementById('teamModalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeTeamModal();
+});
+</script>
+</body>
+</html>

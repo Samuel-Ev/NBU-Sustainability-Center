@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What We Do — NBU Centre for Sustainability, Research & Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── WHAT WE DO — white ── */
+.wwd-areas{padding:72px 40px 88px;background:#fff}
+.wwd-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px}
+.wwd-card{background:var(--surface);border-radius:10px;padding:36px 30px;border:1px solid var(--border);border-top:3px solid var(--red);transition:box-shadow .25s,transform .25s}
+.wwd-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.wwd-card-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px}
+.wwd-icon{width:52px;height:52px;background:rgba(255,0,0,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wwd-icon svg{color:var(--red)}
+.wwd-card-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--ink);line-height:1.2}
+.wwd-card-desc{font-size:14.5px;color:var(--muted);line-height:1.8}
+
+/* ── CONTACT ── */
+.wwd-contact{padding:76px 40px;background:var(--ash);border-top:3px solid var(--red)}
+.wwd-contact-inner{max-width:780px;margin:0 auto;text-align:center}
+.wwd-contact h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.15}
+.wwd-contact h2 em{font-style:italic;color:var(--red)}
+.wwd-contact p{font-size:15px;color:var(--muted);line-height:1.8;max-width:560px;margin:0 auto 32px}
+.wwd-contact-info{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.wwd-contact-pill{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ash-border);border-radius:50px;padding:11px 20px;font-size:13.5px;color:var(--text);font-weight:500}
+.wwd-contact-pill svg{color:var(--red);flex-shrink:0}
+
+/* Research hero */
+.research-hero{background:linear-gradient(135deg,rgba(100,0,0,0.85) 0%,rgba(200,0,0,0.75) 55%,rgba(255,0,0,0.80) 100%), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=1600&q=80') center/cover no-repeat}
+
+@media(max-width:860px){.wwd-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.wwd-areas,.wwd-contact{padding-left:20px;padding-right:20px}}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-hero research-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><svg data-lucide="chevron-right" width="14" height="14"></svg><span>What We Do</span></div>
+    <h1 class="page-hero-title">What <em>We Do</em></h1>
+    <p class="page-hero-sub">At the Centre, the following are among the projects that we do.</p>
+  </div>
+</div>
+
+<!-- WHAT WE DO AREAS -->
+<section class="wwd-areas">
+  <div class="section-inner">
+    <div class="eyebrow"><span>Our Work</span></div>
+    <h2 class="section-title">Our <em>Projects &amp; Activities</em></h2>
+
+    <div class="wwd-grid">
+
+      <!-- SDGs EDUCATION AND LOCALISATION -->
+      <div class="wwd-card" id="sdgs-education">
+        <div class="wwd-card-header">
+          <div class="wwd-icon"><svg data-lucide="globe-2" width="26" height="26"></svg></div>
+          <div class="wwd-card-title">SDGs Education and Localisation</div>
+        </div>
+        <div class="wwd-card-desc">
+          We translate global imperatives into local action. Through Sustainable Development Goals literacy and strategic grant engineering, we serve as a vital conduit for sustainable development. We don't just teach the SDGs; we operationalize them, securing the capital and designing the grassroots frameworks necessary to transform high-level goals into measurable human impact.
+        </div>
+      </div>
+
+      <!-- RESEARCH GRANT MANAGEMENT -->
+      <div class="wwd-card" id="grant-management">
+        <div class="wwd-card-header">
+          <div class="wwd-icon"><svg data-lucide="coins" width="26" height="26"></svg></div>
+          <div class="wwd-card-title">Research Grant Management</div>
+        </div>
+        <div class="wwd-card-desc">
+          As a premier British University in Nigeria, the NBU Sustainability Centre serves as a catalyst for transdisciplinary research and disruptive innovation. We proactively identify and secure high-stakes research funding, stewarding these resources to bridge the gap between theoretical discovery and tangible human impact. We don't just study the future — we engineer the solutions that define it.
+        </div>
+      </div>
+
+      <!-- CONFERENCES AND WORKSHOPS -->
+      <div class="wwd-card" id="conferences">
+        <div class="wwd-card-header">
+          <div class="wwd-icon"><svg data-lucide="presentation" width="26" height="26"></svg></div>
+          <div class="wwd-card-title">Conferences and Workshops</div>
+        </div>
+        <div class="wwd-card-desc">
+          Our Sustainability Centre curates high-impact conferences and collaborative workshops that transform cutting-edge research into scalable innovation, fostering the high-level dialogues and knowledge-sharing necessary to tackle the world's most pressing sustainability challenges.
+        </div>
+      </div>
+
+      <!-- POLICY ADVOCACY AND ADVISORY -->
+      <div class="wwd-card" id="policy-advocacy">
+        <div class="wwd-card-header">
+          <div class="wwd-icon"><svg data-lucide="landmark" width="26" height="26"></svg></div>
+          <div class="wwd-card-title">Policy Advocacy and Advisory</div>
+        </div>
+        <div class="wwd-card-desc">
+          At our Sustainability Centre, we serve as a strategic catalyst for systemic change. Through evidence-based policy advocacy and bespoke advisory, we partner with public and corporate entities to dismantle legacy mindsets and architect resilient, future-fit strategies. We don't just recommend initiatives; we redefine the intersection between policy, profit and planetary health.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / COLLABORATION CTA -->
+<section class="wwd-contact">
+  <div class="wwd-contact-inner">
+    <div class="eyebrow" style="justify-content:center;"><span>Collaborate With Us</span></div>
+    <h2>Enquiries &amp; <em>Partnerships</em></h2>
+    <p>We welcome enquiries regarding collaborations and partnerships. Please reach out to our Acting Director of the Centre, Dr. Marshall Ekpete.</p>
+    <div class="wwd-contact-info">
+      <div class="wwd-contact-pill">
+        <svg data-lucide="user" width="16" height="16"></svg>
+        Dr. Marshall Ekpete — Acting Director
+      </div>
+      <a href="tel:+2348065046000" class="wwd-contact-pill">
+        <svg data-lucide="phone" width="16" height="16"></svg>
+        +234 806 504 6000
+      </a>
+      <div class="wwd-contact-pill">
+        <svg data-lucide="map-pin" width="16" height="16"></svg>
+        Km 10 PH/Aba Expressway, Asa, Abia State, Nigeria
+      </div>
+    </div>
+    <div style="margin-top:32px;">
+      <a href="contact.html" class="btn-primary"><svg data-lucide="mail" width="15" height="15"></svg>Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="shared.js"></script>
+<script>
+initShared('research');
+document.addEventListener('DOMContentLoaded',function(){
+  var n=document.getElementById('navbar');
+  if(n) n.classList.add('scrolled');
+});
+</script>
+</body>
+</html>
