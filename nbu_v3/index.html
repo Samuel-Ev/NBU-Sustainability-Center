@@ -117,6 +117,7 @@
 /* ══ NEWS COMING SOON — white ══ */
 .news-section { padding:88px 40px; background:#fff; border-top:1px solid var(--border); }
 .news-header { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:44px; }
+.home-news-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 
 /* ══ SDG — light ash ══ */
 .sdg-section { background:var(--ash); padding:80px 40px; border-top:1px solid var(--ash-border); border-bottom:1px solid var(--ash-border); }
@@ -168,8 +169,9 @@
 
 /* ══ RESPONSIVE ══ */
 @media(max-width:1000px){ .sdg-inner { grid-template-columns:1fr; } .focus-tabs { grid-template-columns:repeat(3,1fr); } .focus-panel.active { grid-template-columns:1fr; } }
-@media(max-width:900px){ .about-grid,.drive-cols,.prog-grid,.init-grid { grid-template-columns:1fr; } .drive-icons { grid-template-columns:1fr 1fr; } }
+@media(max-width:900px){ .about-grid,.drive-cols,.prog-grid,.init-grid { grid-template-columns:1fr; } .drive-icons { grid-template-columns:1fr 1fr; } .home-news-grid { grid-template-columns:1fr 1fr; } }
 @media(max-width:768px){ .hero { height:540px; } .hero-badges { display:none; } .about-section,.drive-section,.prog-section,.init-section,.news-section,.sdg-section,.partners-section,.director-strip,.cta-section { padding-left:20px; padding-right:20px; } .focus-tabs-wrap,.focus-content-wrap { padding-left:20px; padding-right:20px; } .focus-tabs { grid-template-columns:1fr 1fr; } }
+@media(max-width:640px){ .home-news-grid { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -315,7 +317,7 @@
   <div class="section-inner" style="text-align:center;padding-top:80px;padding-bottom:80px;">
     <div class="eyebrow" style="justify-content:center;"><span>Latest Updates</span></div>
     <h2 class="section-title" style="margin-top:8px;margin-bottom:32px;">News &amp; <em>Upcoming Programmes</em></h2>
-    <div style="max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left;">
+    <div class="home-news-grid" style="max-width:980px;margin:0 auto;text-align:left;">
       <a href="news.html" class="news-teaser-card">
         <img src="images/summer-camp-photo.jpeg" alt="Summer Camp 2026">
         <div class="news-teaser-body"><span class="news-teaser-tag">Open for Registration</span><div class="news-teaser-title">NBU Pre-University Summer Camp 2026</div></div>
